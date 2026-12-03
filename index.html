@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Современные тенденции в развитии информационных технологий и систем</title>
+<meta name="description" content="Обзор ключевых тенденций развития информационных технологий и систем: искусственный интеллект, облачные технологии, кибербезопасность, большие данные, IoT, low-code и другие.">
+<meta name="author" content="Люцко М.А.">
+<meta name="keywords" content="информационные технологии, ИИ, облачные вычисления, кибербезопасность, большие данные, IoT, цифровая трансформация">
+<meta property="og:title" content="Современные тенденции в развитии информационных технологий и систем">
+<meta property="og:description" content="Ключевые направления развития ИТ: от искусственного интеллекта до цифровых двойников.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#b3122b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f3; --surface:#ffffff; --ink:#1d1b1c; --muted:#5d5759;
+  --brand:#b3122b; --brand-ink:#ffffff; --line:#e2dcd9; --soft:#f1e3e5;
+  --sans:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#161314; --surface:#201c1d; --ink:#f1ecea; --muted:#b5abad; --brand:#e04a60; --brand-ink:#1a0a0d; --line:#352f30; --soft:#2c1c20;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.7 var(--serif)}
+h1,h2,h3,nav,.tag,button,footer{font-family:var(--sans)}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{font:800 1rem var(--sans);color:var(--brand);text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:8px}
+nav a:hover{background:var(--soft)}
+
+/* hero */
+.hero{background:var(--brand);color:var(--brand-ink);padding:72px 0 64px}
+.hero h1{font-weight:800;font-size:clamp(2rem,6vw,3.75rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 20px;max-width:18ch}
+.hero p{font-size:1.2rem;max-width:56ch;margin:0 0 28px;opacity:.95}
+.btn{display:inline-block;font:700 1rem var(--sans);text-decoration:none;background:var(--brand-ink);color:var(--brand);padding:14px 24px;border-radius:10px}
+@media (prefers-color-scheme:dark){.hero{background:#7d0d1f;color:#fff}.btn{background:#fff;color:#7d0d1f}}
+.hero-stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.35);font-family:var(--sans)}
+.hero-stats b{display:block;font-size:1.6rem}
+.hero-stats span{font-size:.9rem;opacity:.9}
+
+/* sections */
+section{padding:64px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-weight:800;font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.15;letter-spacing:-.01em;margin:0 0 16px}
+.lead{color:var(--muted);max-width:64ch;margin:0 0 36px}
+h3{font-size:1.2rem;margin:0 0 8px}
+
+/* trend list */
+.trends{display:grid;gap:0;border-top:1px solid var(--line)}
+.trend{display:grid;grid-template-columns:200px 1fr;gap:12px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.trend .tag{font-weight:700;color:var(--brand);font-size:.95rem}
+.trend p{margin:0 0 10px;max-width:68ch}
+.trend small{display:block;color:var(--muted);font-family:var(--sans);font-size:.9rem}
+@media (max-width:720px){.trend{grid-template-columns:1fr;gap:4px}}
+
+/* systems */
+.systems{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.systems div{border-left:4px solid var(--brand);padding:4px 0 4px 18px}
+.systems p{margin:0}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 28px 28px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--brand)}
+.timeline b{font-family:var(--sans);display:block}
+
+/* accordion */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:700 1.05rem var(--sans);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:12px 0 0;max-width:68ch}
+
+/* challenges + quiz */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media (max-width:720px){.pair{grid-template-columns:1fr}}
+.pair ul{padding-left:20px;margin:0}
+.pair li{margin-bottom:10px}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;font-family:var(--sans)}
+.quiz p{font-family:var(--serif);margin:0 0 16px}
+.quiz button{display:block;width:100%;text-align:left;font:500 1rem var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;cursor:pointer}
+.quiz button:hover{border-color:var(--brand)}
+.quiz button.ok{background:#1f7a3d;border-color:#1f7a3d;color:#fff}
+.quiz button.bad{background:#a3261f;border-color:#a3261f;color:#fff}
+#quiz-result{min-height:1.5em;font-weight:600}
+
+/* sources */
+ol.src{padding-left:20px}
+ol.src li{margin-bottom:8px}
+
+footer{background:var(--surface);border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.95rem}
+footer strong{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">ИТ-тренды</a>
+    <nav aria-label="Основная навигация">
+      <a href="#trends">Тенденции</a>
+      <a href="#systems">Системы</a>
+      <a href="#history">Этапы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#risks">Риски</a>
+      <a href="#sources">Источники</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Современные тенденции в развитии информационных технологий и систем</h1>
+      <p>Что меняет бизнес, государство и повседневную жизнь прямо сейчас: от искусственного интеллекта и облаков до кибербезопасности и цифровых двойников.</p>
+      <a class="btn" href="#trends">Смотреть тенденции</a>
+      <div class="hero-stats">
+        <div><b>9</b><span>ключевых тенденций</span></div>
+        <div><b>4</b><span>типа информационных систем</span></div>
+        <div><b>2026</b><span>год актуализации материала</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="trends">
+    <div class="wrap">
+      <h2>Девять тенденций, которые определяют развитие ИТ</h2>
+      <p class="lead">Тенденции связаны между собой: например, облака дают вычислительную мощность для ИИ, а ИИ повышает эффективность кибербезопасности.</p>
+
+      <div class="trends">
+        <article class="trend">
+          <div class="tag">Искусственный интеллект</div>
+          <div>
+            <h3>Генеративный ИИ и языковые модели</h3>
+            <p>Нейросети пишут тексты и код, создают изображения, анализируют документы и помогают принимать решения. ИИ встраивается в офисные пакеты, CRM, поисковые системы и конструкторы сайтов.</p>
+            <small>Пример: ИИ-конструкторы сайтов собирают первый вариант страницы по текстовому описанию.</small>
+          </div>
+        </article>
+
+        <article class="trend">
+          <div class="tag">Облачные технологии</div>
+          <div>
+            <h3>Облака, гибридные и мультиоблачные решения</h3>
+            <p>Компании переходят от собственных серверов к арендуемым ресурсам: IaaS, PaaS, SaaS. Растёт доля гибридных схем, где часть данных остаётся в локальной инфраструктуре.</p>
+            <small>Ключевой эффект: быстрое масштабирование и оплата по факту использования.</small>
+          </div>
+        </article>
+
+        <article class="trend">
+          <div class="tag">Кибербезопасность</div>
+          <div>
+            <h3>Защита данных и модель «нулевого доверия»</h3>
+            <p>Рост числа атак (фишинг, программы-вымогатели) заставляет проверять каждый запрос к системе, использовать многофакторную аутентификацию и автоматическое обнаружение угроз.</p>
+            <small>Отдельное направление: защита персональных данных и критической информационной инфраструктуры.</small>
+          </div>
+        </article>
+
+        <article class="trend">
+          <div class="tag">Большие данные</div>
+          <div>
+            <h3>Big Data и продвинутая аналитика</h3>
+            <p>Организации накапливают огромные массивы данных и используют их для прогнозирования спроса, персонализации сервисов и управления рисками. Всё чаще анализ идёт в режиме реального времени.</p>
+            <small>Инструменты: хранилища данных, озёра данных, BI-системы, машинное обучение.</small>
+          </div>
+        </article>
+
+        <article class="trend">
+          <div class="tag">Интернет вещей</div>
+          <div>
+            <h3>IoT, 5G и периферийные вычисления</h3>
+            <p>Датчики и «умные» устройства передают данные через сети 5G. Периферийные (edge) вычисления обрабатывают информацию рядом с источником, что снижает задержки.</p>
+            <small>Применение: умные города, промышленность, логистика, медицина.</small>
+          </div>
+        </article>
+
+        <article class="trend">
+          <div class="tag">Low-code и no-code</div>
+          <div>
+            <h3>Разработка без программирования</h3>
+            <p>Визуальные платформы позволяют собирать приложения и сайты без глубоких навыков кода. Это ускоряет проверку идей, но сложные интеграции по-прежнему требуют разработчиков.</p>
+            <small>Пример: конструкторы сайтов Tilda, Craftum, Mottor.</small>
+          </div>
+        </article>
+
+        <article class="trend">
+          <div class="tag">Цифровые двойники</div>
+          <div>
+            <h3>Виртуальные копии объектов и процессов</h3>
+            <p>Цифровой двойник повторяет поведение реального станка, здания или производственной линии и позволяет тестировать изменения без риска для оборудования.</p>
+            <small>Связан с IoT, большими данными и симуляцией.</small>
+          </div>
+        </article>
+
+        <article class="trend">
+          <div class="tag">Блокчейн</div>
+          <div>
+            <h3>Распределённые реестры и цифровые активы</h3>
+            <p>Технология применяется для хранения неизменяемых записей, смарт-контрактов, прослеживаемости поставок и цифровых финансовых активов.</p>
+            <small>Ограничение: высокая сложность внедрения и вопросы регулирования.</small>
+          </div>
+        </article>
+
+        <article class="trend">
+          <div class="tag">Квантовые вычисления</div>
+          <div>
+            <h3>Новый тип вычислений</h3>
+            <p>Квантовые компьютеры потенциально решают некоторые задачи (оптимизация, моделирование молекул) намного быстрее классических. Технология находится на ранней стадии, но влияет на планы по криптографии.</p>
+            <small>Параллельно развивается постквантовая криптография.</small>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="systems">
+    <div class="wrap">
+      <h2>Как меняются информационные системы</h2>
+      <p class="lead">Информационные системы организаций становятся более интегрированными, облачными и «умными».</p>
+      <div class="systems">
+        <div>
+          <h3>ERP и учётные системы</h3>
+          <p>Объединяют финансы, склад, производство и персонал. Переходят в облако и получают встроенную аналитику и ИИ-помощников.</p>
+        </div>
+        <div>
+          <h3>CRM и работа с клиентами</h3>
+          <p>Автоматизируют продажи и поддержку: чат-боты, сегментация клиентов, прогноз оттока.</p>
+        </div>
+        <div>
+          <h3>Системы поддержки решений</h3>
+          <p>BI-панели и модели машинного обучения помогают руководителям видеть показатели и сценарии развития бизнеса.</p>
+        </div>
+        <div>
+          <h3>Импортозамещение и суверенность</h3>
+          <p>Усиливается переход на отечественное ПО и локальные облака, требования к хранению данных внутри страны.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history">
+    <div class="wrap">
+      <h2>Этапы развития информационных технологий</h2>
+      <p class="lead">Каждая эпоха добавляла новый способ хранить, передавать и обрабатывать информацию.</p>
+      <ol class="timeline">
+        <li><b>1950–1970-е: эра больших ЭВМ</b>Централизованная обработка данных, первые системы автоматизации расчётов.</li>
+        <li><b>1980-е: персональные компьютеры</b>Вычисления доходят до рабочего места, появляются офисные программы и базы данных.</li>
+        <li><b>1990-е: интернет и сети</b>Развитие веб, электронной почты и корпоративных сетей.</li>
+        <li><b>2000–2010-е: мобильные и облачные технологии</b>Смартфоны, соцсети, SaaS, появление больших данных.</li>
+        <li><b>2020-е: ИИ и цифровая трансформация</b>Генеративные модели, автоматизация знаний, повсеместные цифровые сервисы.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Частые вопросы</h2>
+      <p class="lead">Нажмите на вопрос, чтобы увидеть ответ.</p>
+      <details>
+        <summary>Что такое цифровая трансформация?</summary>
+        <p>Это изменение бизнес-процессов, продуктов и культуры организации за счёт цифровых технологий. Цель — повысить эффективность и качество услуг, а не просто «перенести бумагу в компьютер».</p>
+      </details>
+      <details>
+        <summary>Заменит ли ИИ специалистов по ИТ?</summary>
+        <p>ИИ берёт на себя рутинные операции, например черновой код, тексты, первичный анализ. Но проверка, постановка задач и ответственность за результат остаются за человеком. Меняется набор навыков, а не потребность в специалистах.</p>
+      </details>
+      <details>
+        <summary>Чем облачные технологии отличаются от обычного хостинга?</summary>
+        <p>В облаке ресурсы выделяются по требованию и легко масштабируются, оплата идёт за фактическое использование. Классический хостинг обычно предоставляет фиксированный набор мощностей.</p>
+      </details>
+      <details>
+        <summary>Какие навыки важны в ИТ-сфере сегодня?</summary>
+        <p>Работа с данными, основы кибербезопасности, понимание облачных сервисов, умение формулировать задачи для ИИ и критически проверять результат.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="risks">
+    <div class="wrap">
+      <h2>Возможности и риски</h2>
+      <p class="lead">Новые технологии дают эффект только при грамотном внедрении.</p>
+      <div class="pair">
+        <div>
+          <h3>Возможности</h3>
+          <ul>
+            <li>Рост производительности за счёт автоматизации.</li>
+            <li>Быстрый запуск продуктов и проверка гипотез.</li>
+            <li>Персонализация услуг на основе данных.</li>
+            <li>Доступ к сервисам из любой точки мира.</li>
+          </ul>
+          <h3 style="margin-top:24px">Риски</h3>
+          <ul>
+            <li>Утечки данных и киберугрозы.</li>
+            <li>Зависимость от поставщиков и платформ.</li>
+            <li>Недостоверная информация от ИИ, которую нужно проверять.</li>
+            <li>Нехватка квалифицированных кадров.</li>
+          </ul>
+        </div>
+
+        <div class="quiz" id="quiz">
+          <h3>Мини-тест</h3>
+          <p>Какая технология обрабатывает данные рядом с их источником, снижая задержки?</p>
+          <button type="button" data-ok="0">Блокчейн</button>
+          <button type="button" data-ok="1">Периферийные (edge) вычисления</button>
+          <button type="button" data-ok="0">Реляционные базы данных</button>
+          <div id="quiz-result" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="wrap">
+      <h2>Заключение и источники</h2>
+      <p class="lead">Развитие информационных технологий идёт сразу по нескольким направлениям. ИИ, облака, данные и безопасность усиливают друг друга, а организациям важно внедрять их осознанно: проверять результаты, защищать данные и развивать компетенции.</p>
+      <ol class="src">
+        <li>Замените этот пункт на ваш источник №1 (учебник, статья, отчёт).</li>
+        <li>Замените этот пункт на ваш источник №2.</li>
+        <li>Замените этот пункт на ваш источник №3.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Автор:</strong> Люцко М.А., группа ДМЕ-261</p>
+    <p>РЭУ им. Г.В. Плеханова · 2026</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var box=document.getElementById('quiz');
+  if(!box) return;
+  var res=document.getElementById('quiz-result');
+  var btns=box.querySelectorAll('button');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.classList.remove('ok','bad');});
+      if(b.dataset.ok==='1'){
+        b.classList.add('ok');
+        res.textContent='Верно! Это edge-вычисления.';
+      }else{
+        b.classList.add('bad');
+        res.textContent='Неверно, попробуйте ещё раз.';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
